@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Compare Models</h2>
+<div class="row">
+    {% for plot in plot_files %}
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <img src="{{ url_for('static', filename='plots/' + plot) }}" class="card-img-top">
+            <div class="card-body">
+                <h5 class="card-title">{{ plot.replace('_', ' ').replace('.png', '') }}</h5>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

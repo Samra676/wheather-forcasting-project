@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Train Weather Forecasting Models</h2>
+<form action="{{ url_for('train_model') }}" method="POST">
+    <button type="submit" class="btn btn-success">Start Training</button>
+</form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Weather Forecast Prediction</h2>
+    
+    <div class="card shadow-sm p-4">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Temperature (°C):</label>
+                    <input type="number" step="0.1" name="temp" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Apparent Temperature (°C):</label>
+                    <input type="number" step="0.1" name="app_temp" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Humidity:</label>
+                    <input type="number" step="0.01" name="humidity" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Wind Speed (km/h):</label>
+                    <input type="number" step="0.1" name="wind_speed" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Wind Bearing (°):</label>
+                    <input type="number" step="1" name="wind_bearing" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Visibility (km):</label>
+                    <input type="number" step="0.1" name="visibility" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Cloud Cover:</label>
+                    <input type="number" step="0.01" name="cloud" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Pressure (millibars):</label>
+                    <input type="number" step="0.1" name="pressure" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Precipitation Type:</label>
+                    <select name="precip_type" class="form-control">
+                        <option value="none">None</option>
+                        <option value="rain">Rain</option>
+                        <option value="snow">Snow</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">Predict Weather</button>
+            </div>
+        </form>
+        
+        {% if prediction %}
+        <div class="alert alert-success mt-4 text-center fs-5">
+            <strong>Predicted Weather:</strong> {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

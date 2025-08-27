@@ -1,0 +1,8 @@
+body {
+    background: linear-gradient(to right, #d8dae2, #70f770);
+    min-height: 100vh;
+}
+.card-img-top {
+    height: 300px;
+    object-fit: cover;
+}
